@@ -23,7 +23,7 @@ services:
       BASE_URL: "${BASE_URL:-}"
       VAPID_SUBJECT: "${VAPID_SUBJECT:-mailto:admin@example.com}"
       # Caddy's fixed address (below): trust the client IP it forwards.
-      TRUSTED_PROXIES: "172.30.0.10"
+      TRUSTED_PROXIES: "${TRUSTED_PROXIES:-172.30.0.10}"
     volumes:
       - breakout-data:/data
 
