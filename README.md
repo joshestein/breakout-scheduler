@@ -37,16 +37,14 @@ Or with Docker: `docker compose up --build`, then open http://localhost:8000.
 
 ## Deploy
 
-A push to `main` runs CI (tests and Docker build). If CI passes, it SSHes to the VPS
-and runs [`scripts/deploy.sh`](scripts/deploy.sh). That script backs up the DB, runs
-migrations, rebuilds, and waits until the app is healthy.
+Production runs the [systemd service](deploy/breakout-scheduler.service) from
+`/opt/breakout-scheduler` behind host Caddy on loopback port 8000. The service
+loads `/etc/breakout-scheduler.env`. Preserve its signing secret and the contents
+of `/var/lib/breakout-scheduler/`, including SQLite, backups and `vapid.json`.
 
-First-time VPS setup:
-
-```bash
-cp .env.example .env   # set SECRET_KEY, BOOTSTRAP_ADMIN_CODE, SITE_ADDRESS, BASE_URL
-docker compose --profile caddy up -d --build
-```
-
-Caddy gets HTTPS certificates automatically. Push alerts need HTTPS. Back up the
-`breakout-data` volume: it holds the DB, backups, and push keys (`vapid.json`).
+After tests pass on `main`, GitHub connects over SSH and runs
+[`scripts/deploy.sh`](scripts/deploy.sh). The script stops the writer, backs up
+SQLite, upgrades Alembic as the service user, starts the unit, and checks
+`/healthz`. A backup or migration failure leaves the service stopped. Inspect
+the failed job before restarting. Keep the GitHub production variable
+`VPS_PATH` and the deploy key’s forced command pointed at `/opt/breakout-scheduler`.

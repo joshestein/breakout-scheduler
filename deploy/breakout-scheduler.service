@@ -1,0 +1,21 @@
+[Unit]
+Description=Breakout Scheduler
+After=network.target
+
+[Service]
+User=breakout-scheduler
+Group=breakout-scheduler
+WorkingDirectory=/opt/breakout-scheduler
+EnvironmentFile=/etc/breakout-scheduler.env
+Environment=PYTHONUNBUFFERED=1
+StateDirectory=breakout-scheduler
+StateDirectoryMode=0700
+UMask=0077
+ExecStartPre=/usr/bin/test -s /var/lib/breakout-scheduler/app.db
+ExecStartPre=/usr/bin/test -s /var/lib/breakout-scheduler/vapid.json
+ExecStart=/opt/breakout-scheduler/.venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000 --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -16,21 +16,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
       # Install deps only: the repo is not an installable package.
-      - run: uv venv --python 3.11 && uv pip install -r pyproject.toml --extra dev
+      - run: uv venv --python 3.12 && uv pip install -r pyproject.toml --extra dev
       - run: .venv/bin/pytest
-
-  docker:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build, start, wait for healthy
-        run: docker compose up -d --build --wait --wait-timeout 60 app || { docker compose logs app; exit 1; }
-      - name: Check lazy imports
-        # A health check does not load these; import them explicitly.
-        run: docker compose exec -T app python -c "import pywebpush, ortools"
+      - run: .venv/bin/python -c "import pywebpush, ortools"
 
   deploy:
-    needs: [test, docker]
+    needs: test
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment: production
