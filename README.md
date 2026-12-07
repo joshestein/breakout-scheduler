@@ -46,5 +46,5 @@ After tests pass on `main`, GitHub connects over SSH and runs
 [`scripts/deploy.sh`](scripts/deploy.sh). The script stops the writer, backs up
 SQLite, upgrades Alembic as the service user, starts the unit, and checks
 `/healthz`. A backup or migration failure leaves the service stopped. Inspect
-the failed job before restarting. Keep the GitHub production variable
+the failed job before restarting. Keep the GitHub repository variable
 `VPS_PATH` and the deploy key’s forced command pointed at `/opt/breakout-scheduler`.
