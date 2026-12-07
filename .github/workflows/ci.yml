@@ -15,8 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      # Install deps only: the repo is not an installable package.
-      - run: uv venv --python 3.12 && uv pip install -r pyproject.toml --extra dev
+      - run: uv sync --locked --extra dev --python 3.12
       - run: .venv/bin/pytest
       - run: .venv/bin/python -c "import pywebpush, ortools"
 

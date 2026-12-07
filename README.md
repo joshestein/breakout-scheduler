@@ -28,7 +28,7 @@ See [docs/how-it-works.md](docs/how-it-works.md) for full detail.
 ## Run locally
 
 ```bash
-uv venv && uv pip install -r pyproject.toml --extra dev
+uv sync --locked --extra dev --python 3.12
 SECRET_KEY=dev DB_PATH=data/app.db .venv/bin/uvicorn main:app --reload
 .venv/bin/pytest
 ```

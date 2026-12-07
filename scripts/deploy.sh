@@ -2,7 +2,7 @@
 # Run as the VPS deploy login (root).
 set -euo pipefail
 cd /opt/breakout-scheduler
-uv pip install --python .venv/bin/python -r pyproject.toml
+uv sync --locked --no-dev --python /usr/bin/python3.12
 .venv/bin/python -c 'import pywebpush, ortools'
 
 # Take the final snapshot with the writer stopped, then migrate as the app user.
